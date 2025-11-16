@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FalAI Mini 🌟</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: Tahoma; background: #f0f4f8; padding: 20px; color: #333; }
+    h1 { color: #6a1b9a; text-align: center; }
+    input, button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 12px; border: 1px solid #ddd; }
+    button { background: #6a1b9a; color: white; font-weight: bold; }
+    #result { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 12px; display: none; }
+    .points { color: #ff6d00; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🌟 فال هوش مصنوعی</h1>
+  <p>نام، تاریخ تولد و مشکلت رو وارد کن!</p>
+
+  <input type="text" id="name" placeholder="نام (مثلاً: سارا)" />
+  <input type="date" id="birth" />
+  <input type="text" id="problem" placeholder="مشکلت چیه؟ (عشق، کار، پول...)" />
+  
+  <button onclick="getFal()">فال بگیر + ۱۰ پوینت</button>
+
+  <div id="result">
+    <p id="falText"></p>
+    <p class="points">پوینت: +۱۰ ⭐</p>
+    <button onclick="shareFal()">شیر کن با دوستات!</button>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "8564018507:AAEvrFaE7BGs0mDfX3Y0h-oPfztO12bAQ6E"; // توکن خودت رو بذار
+    const USER_ID = Telegram.WebApp.initDataUnsafe.user?.id;
+
+    function getFal() {
+      const name = document.getElementById('name').value || "دوست عزیز";
+      const birth = document.getElementById('birth').value;
+      const problem = document.getElementById('problem').value || "زندگی";
+
+      if (!name || !birth) {
+        alert("نام و تاریخ تولد رو پر کن!");
+        return;
+      }
+
+      // شبیه‌سازی AI (در آینده با Gemini API وصل می‌شه)
+      const types = ["INFP (رویاپرداز)", "ESTJ (مدیر)", "ENFP (الهام‌بخش)", "ISTP (ماجراجو)"];
+      const type = types[Math.floor(Math.random() * types.length)];
+      const advices = {
+        "عشق": "امروز پیام میاد! فقط لبخند بزن 😊",
+        "کار": "یه فرصت جدید در راهه – رزومه‌ات رو آماده کن!",
+        "پول": "خرج غیرضروری نکن – سرمایه‌گذاری کن!"
+      };
+      const advice = advices[problem.includes("عشق") ? "عشق" : problem.includes("کار") ? "کار" : "پول"];
+
+      const fal = `
+        <strong>${name} جان، متولد ${birth}</strong><br><br>
+        🌟 <strong>تیپ شخصیتی:</strong> ${type}<br>
+        🎯 <strong>فال امروز:</strong> ${advice}<br><br>
+        💡 <strong>راهکار علمی:</strong> ۱۰ دقیقه مدیتیشن + نوشتن ۳ هدف روزانه<br>
+        ✨ <strong>شانس امروز:</strong> ۸۵٪
+      `;
+
+      document.getElementById('falText').innerHTML = fal;
+      document.getElementById('result').style.display = "block";
+      
+      // ارسال به بات (برای ذخیره کاربر)
+      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: USER_ID,
+          text: `فال جدید: ${name} - ${problem}`
+        })
+      });
+    }
+
+    function shareFal() {
+      const text = document.getElementById('falText').innerText;
+      Telegram.WebApp.sendData(text);
+      alert("فال شیر شد! ۵ پوینت جایزه گرفتی ⭐");
+    }
+
+    // آماده‌سازی مینی اپ
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+  </script>
+</body>
+</html>
